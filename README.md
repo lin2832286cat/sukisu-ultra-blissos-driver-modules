@@ -1,7 +1,11 @@
-# SukiSU Ultra BlissOS 内核模块
+# SukiSU Ultra BlissOS 驱动模块
 
-BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同源自编内核模块集**，
+BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同源自编驱动模块集**，
 共 **3562 个 `.ko`**，与 [sukisu-ultra-blissos-kernel](https://github.com/lin2832286cat/sukisu-ultra-blissos-kernel) 配套使用。
+
+> 说明：`.ko` 是可加载内核模块，其中约 75% 为硬件驱动（drivers/ + sound/），故称「驱动模块」；
+> 另有约 25% 为文件系统（fs/）、网络协议（net/）、加密（crypto/）等非驱动模块。
+> 注意区别于「固件」（firmware，加载到硬件的二进制），本仓库不含固件。
 
 ---
 
@@ -69,7 +73,25 @@ BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同
 
 - 模块打包：`modules-6.1.112-gloria-xanmod1.tar.gz`（见本仓库 Release）
 
-## 6. 关联仓库
+---
+
+## 6. 目录结构
+
+```
+sukisu-ultra-blissos-driver-modules/
+├── README.md                    # 本文件
+├── LICENSE                      # GPL-2.0-only
+├── scripts/
+│   └── build-modules.sh         # 同源编译 + 打包脚本
+└── docs/
+    └── build.md                 # 详细构建过程
+```
+
+## 7. 文档
+
+- [构建过程](docs/build.md) — 从内核源码树到 3562 个 .ko 的完整流程
+
+## 8. 关联仓库
 
 - [sukisu-ultra-blissos-kernel](https://github.com/lin2832286cat/sukisu-ultra-blissos-kernel)（内核）
 - [BlissOS 16.9.7 Next](https://github.com/lin2832286cat/BlissOS-16.9.7-Next)（项目主页）
