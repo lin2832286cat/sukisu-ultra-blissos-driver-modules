@@ -1,0 +1,16 @@
+本仓库的内核模块（`.ko` 文件）遵循 **GPL-2.0-only** 许可，继承自 Linux 内核上游。
+
+GNU GENERAL PUBLIC LICENSE
+Version 2, June 1991
+
+Copyright (C) 1989, 1991 Free Software Foundation, Inc.
+
+Everyone is permitted to copy and distribute verbatim copies of this license
+document, but changing it is not allowed.
+
+完整许可文本见 <https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt>。
+
+内核模块为 in-tree 模块的同源自编译产物，版权归各自上游作者，
+按 Linux 内核 GPL-2.0-only 条款分发。
+
+SPDX-License-Identifier: GPL-2.0-only
