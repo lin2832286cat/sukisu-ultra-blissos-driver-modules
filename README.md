@@ -69,13 +69,45 @@ BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同
 
 ---
 
-## 5. 下载
+## 5. 兼容性说明（重要）
+
+**这些模块绑定的是「内核」，不是「Android 版本」。**
+
+### 为什么
+
+内核加载 `.ko` 时做两个校验（`init_module` 机制）：
+
+| 机制 | 校验什么 |
+|---|---|
+| vermagic | 内核版本字符串（如 `6.1.112-gloria-xanmod1 SMP`） |
+| module_layout CRC | `struct module` 结构（取决于编译器 + 内核配置 + struct 定义） |
+
+所以模块能否加载，取决于**内核版本号 + 编译器 + 配置**是否一致，与 Android 用户空间版本无关。
+
+### 理论 vs 实际
+
+| 场景 | 能否加载 |
+|---|---|
+| 同一内核 `6.1.112-gloria-xanmod1`（同编译配置），哪怕 Android 是 12 / 14 | ✅ 能 |
+| 不同内核（5.15 / 6.6，或同版本但不同编译器/配置） | ❌ 不能（vermagic / CRC 不匹配） |
+
+### 结论
+
+严格说是「绑定 BlissOS 16.9.7 的内核 `6.1.112-gloria-xanmod1`」，不是「Android 13」。
+只因 Android 13 的 BlissOS 16.9.7 恰好用这个内核，**实际效果上 ≈ 只能用于 BlissOS 16.9.7**。
+
+若要用在其他 Android 版本的系统，前提是那个系统跑**完全相同的内核**
+（同版本 + 同编译器 + 同配置），否则一样会 CRC 失配拒载。
+
+---
+
+## 6. 下载
 
 - 模块打包：`modules-6.1.112-gloria-xanmod1.tar.gz`（见本仓库 Release）
 
 ---
 
-## 6. 目录结构
+## 7. 目录结构
 
 ```
 sukisu-ultra-blissos-driver-modules/
@@ -87,11 +119,11 @@ sukisu-ultra-blissos-driver-modules/
     └── build.md                 # 详细构建过程
 ```
 
-## 7. 文档
+## 8. 文档
 
 - [构建过程](docs/build.md) — 从内核源码树到 3562 个 .ko 的完整流程
 
-## 8. 关联仓库
+## 9. 关联仓库
 
 - [sukisu-ultra-blissos-kernel](https://github.com/lin2832286cat/sukisu-ultra-blissos-kernel)（内核）
 - [BlissOS 16.9.7 Next](https://github.com/lin2832286cat/BlissOS-16.9.7-Next)（项目主页）
