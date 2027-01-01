@@ -15,7 +15,7 @@ BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同
 |---|---|
 | 模块数量 | **3562 个 `.ko`** |
 | 原始总大小 | 约 89.5 MB |
-| 打包 | `modules-6.1.112-gloria-xanmod1.tar.gz`（46.2 MB） |
+| 存放方式 | 直接放仓库 `kernel/` 目录（**单文件可获取**）+ tar.gz 打包下载 |
 | 内核版本 | 6.1.112-gloria-xanmod1 |
 
 **按目录分布（top 15）**：
@@ -103,7 +103,10 @@ BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同
 
 ## 6. 下载
 
-- 模块打包：`modules-6.1.112-gloria-xanmod1.tar.gz`（见本仓库 Release）
+两种获取方式：
+
+1. **单文件获取**：直接在仓库 `kernel/` 目录浏览，按需下载某个 `.ko`（如 `kernel/drivers/net/xxx.ko`）；
+2. **整体下载**：Release 的 `modules-6.1.112-gloria-xanmod1.tar.gz`（46.2 MB，解包即完整模块集）。
 
 ---
 
@@ -113,6 +116,13 @@ BlissOS 16.9.7（Android 13，非 GKI 内核 `6.1.112-gloria-xanmod1`）的**同
 sukisu-ultra-blissos-driver-modules/
 ├── README.md                    # 本文件
 ├── LICENSE                      # GPL-2.0-only
+├── kernel/                      # ★ 3562 个 .ko（保留内核源码树目录结构，支持单文件获取）
+│   ├── drivers/                 #   硬件驱动（media/net/hwmon/iio/input/hid/usb 等）
+│   ├── sound/                   #   音频
+│   ├── fs/                      #   文件系统
+│   ├── net/                     #   网络协议
+│   ├── crypto/                  #   加密
+│   └── ...                      #   arch/lib/virt 等
 ├── scripts/
 │   └── build-modules.sh         # 同源编译 + 打包脚本
 └── docs/
